@@ -106,6 +106,8 @@
     object-position: center top;
     display: block;
     filter: contrast(1.08) brightness(0.96);
+    transform-origin: var(--hp-x, 50%) var(--hp-y, 0%);
+    transform: scale(var(--hp-zoom, 1));
   }
   /* Top gradient vignette seamlessly transitioning into the photo */
   .hero-backdrop-vignette {
@@ -153,16 +155,16 @@
     padding-top: clamp(165px, 23vh, 205px);
     padding-bottom: 12px;
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;     /* left edge = the Latest Drop card's edge */
     align-items: center;
     position: relative;
     z-index: 5;
   }
   .artist-name {
     font-family: 'Permanent Marker', cursive;
-    font-size: clamp(34px, 9vw, 44px);
+    font-size: clamp(26px, 7vw, 32px);
     line-height: 1;
-    letter-spacing: 2px;
+    letter-spacing: 1.5px;
     color: #ffffff;
     margin: 0;
     white-space: nowrap;
@@ -468,11 +470,13 @@
     .feather-zone {
       padding-top: clamp(230px, 28vh, 290px);
       padding-bottom: 32px;
+      max-width: 960px;              /* same width and margins as the content below */
+      margin: 0 auto;
     }
 
     .artist-name {
-      font-size: 60px;
-      letter-spacing: 4px;
+      font-size: 42px;
+      letter-spacing: 3px;
     }
 
     .stage-body {
@@ -545,7 +549,7 @@
 
   <!-- Background Photo (Part of the background, feathered seamlessly into Top Stars) -->
   <div class="hero-backdrop">
-    <img src="assets/header-photo.jpg" alt="Background Artwork" class="hero-backdrop-img" id="headerPhotoImg">
+    <img src="assets/header-photo.jpg?v=1796364207" alt="Background Artwork" class="hero-backdrop-img" id="headerPhotoImg" style="object-position:52.6% 94.2%; --hp-x:52.6%; --hp-y:94.2%; --hp-zoom:1.49">
     <div class="hero-backdrop-vignette"></div>
   </div>
 
@@ -625,7 +629,7 @@
             <div class="drop-meta-text">
               <span class="drop-tag-pill" id="dropTag">LATEST DROP</span>
               <h2 class="drop-title-text" id="dropTitle">NO DAYS OFF</h2>
-              <p class="drop-sub-text" id="dropSubtitle">Single &bull; Available on all platforms</p>
+              <p class="drop-sub-text" id="dropSubtitle">Single • Available on all platforms</p>
             </div>
           </div>
 
