@@ -165,10 +165,11 @@
     font-size: clamp(26px, 7vw, 32px);
     line-height: 1;
     letter-spacing: 1.5px;
-    color: #ffffff;
+    color: #111214;
     margin: 0;
     white-space: nowrap;
-    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.95), 0 0 30px rgba(255, 204, 51, 0.35);
+    /* gray feathering so black letters read on the photo */
+    text-shadow: 0 0 10px rgba(235, 235, 235, 0.9), 0 0 22px rgba(205, 205, 205, 0.75), 0 0 40px rgba(170, 170, 170, 0.5);
   }
 
   /* ---------- Top Stars Orbit Centerpiece ---------- */
@@ -541,6 +542,104 @@
       font-size: 12px;
     }
   }
+
+  /* ── Apple Music-style header (Dec 4 2026) ─────────────────────────────────
+     The photo stays pinned at the top; the page (the "sheet") slides up over it.
+     The sheet's top edge is a band that blurs the photo more and more and fades
+     it into --page-bg, a light colour taken from the photo itself (script below). */
+  :root {
+    --page-bg: #e6e8e3;
+    --ambient-c1: transparent;
+    --hero-h: 64vh;  --hero-h: 64svh;
+    --feather-h: 30vh; --feather-h: 30svh;
+    --name-lift: 84px;
+  }
+  body { background: var(--page-bg); transition: none; }
+  .hero-backdrop {
+    position: fixed;
+    height: calc(var(--hero-h) + 2px);
+    -webkit-mask-image: none;
+    mask-image: none;
+    z-index: 0;
+    transform-origin: 50% 0;
+    will-change: transform;
+  }
+  .hero-backdrop-vignette {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0) 22%);
+  }
+  .sheet {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    margin-top: var(--hero-h);
+    background: radial-gradient(circle at 50% 22%, var(--ambient-c1) 0%, transparent 60%);
+    transition: background 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  /* the feather lives in the photo layer: a blurred copy of the photo fades in toward
+     the bottom, then a wash into --page-bg. Soft everywhere, so there is no seam. */
+  .hero-blur {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: blur(28px) saturate(1.15);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 72%, rgba(0,0,0,.6) 86%, #000 96%);
+    mask-image: linear-gradient(to bottom, transparent 72%, rgba(0,0,0,.6) 86%, #000 96%);
+    pointer-events: none;
+  }
+  .hero-wash {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom,
+      transparent 78%,
+      color-mix(in srgb, var(--page-bg) 35%, transparent) 88%,
+      color-mix(in srgb, var(--page-bg) 80%, transparent) 95%,
+      var(--page-bg) 100%);
+    pointer-events: none;
+  }
+  /* behind everything: the same photo, heavily blurred and washed almost to the page
+     colour. Fixed, so the page slides over it with no edge anywhere. */
+  .page-blur { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  .page-blur img {
+    position: absolute; inset: -12%; width: 124%; height: 124%;
+    object-fit: cover;                 /* fills by cropping, never stretches */
+    filter: blur(60px) saturate(1.2);
+  }
+  .page-blur::after {
+    content: ""; position: absolute; inset: 0;
+    background: color-mix(in srgb, var(--page-bg) 74%, transparent);
+  }
+  /* the sharp photo fades out at its bottom into that blur */
+  .hero-backdrop {
+    -webkit-mask-image: linear-gradient(to bottom, #000 66%, rgba(0,0,0,.86) 76%, rgba(0,0,0,.6) 84%, rgba(0,0,0,.3) 91%, rgba(0,0,0,.1) 96%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 66%, rgba(0,0,0,.86) 76%, rgba(0,0,0,.6) 84%, rgba(0,0,0,.3) 91%, rgba(0,0,0,.1) 96%, transparent 100%);
+  }
+  .hero-wash {
+    background: linear-gradient(to bottom, transparent 70%,
+      color-mix(in srgb, var(--page-bg) 40%, transparent) 84%,
+      color-mix(in srgb, var(--page-bg) 74%, transparent) 100%);
+  }
+  .phone-stage { min-height: 0; z-index: 1; }
+  .feather-zone {
+    padding-top: 0;
+    margin-top: calc(-1 * var(--name-lift));
+    padding-bottom: 14px;
+    justify-content: center;
+    position: relative; z-index: 2;
+  }
+  .artist-name {
+    color: #ffffff;
+    font-size: clamp(34px, 9vw, 44px);
+    letter-spacing: 2px;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.35);
+  }
+  @media (min-width: 820px) {
+    :root {
+      --hero-h: 68vh;
+      --feather-h: 34vh;
+      --name-lift: 110px;
+    }
+    .feather-zone { padding-top: 0; padding-bottom: 28px; }
+    .artist-name { font-size: 60px; letter-spacing: 4px; }
+  }
 </style>
 </head>
 <body class="theme-default">
@@ -550,9 +649,11 @@
   <!-- Background Photo (Part of the background, feathered seamlessly into Top Stars) -->
   <div class="hero-backdrop">
     <img src="assets/header-photo.jpg?v=1796364207" alt="Background Artwork" class="hero-backdrop-img" id="headerPhotoImg" style="object-position:52.6% 94.2%; --hp-x:52.6%; --hp-y:94.2%; --hp-zoom:1.49">
+    <div class="hero-wash"></div>
     <div class="hero-backdrop-vignette"></div>
   </div>
 
+  <div class="sheet">
   <main class="phone-stage">
 
     <!-- SHORTY D in the middle of the feathered transition zone -->
@@ -660,6 +761,7 @@
     </div>
 
   </main>
+  </div>
 
 <script>
   // ---- Dynamic Atmosphere Transitions ----------------------------------
@@ -694,6 +796,53 @@
       setTimeout(() => icon.classList.remove('glow'), 600);
     });
   });
+</script>
+<script>
+/* Apple Music-style header: page colour from the photo, photo stretches on pull-down
+   and drifts a little slower than the page on scroll. */
+(function () {
+  var root = document.documentElement, hero = document.querySelector('.hero-backdrop'),
+      img = document.getElementById('headerPhotoImg');
+  try { var c0 = localStorage.getItem('sdPageBg'); if (c0) root.style.setProperty('--page-bg', c0); } catch (e) {}
+  function tint() {
+    try {
+      var c = document.createElement('canvas'), w = c.width = 48, h = c.height = 48, x = c.getContext('2d');
+      x.drawImage(img, 0, 0, w, h);
+      var d = x.getImageData(0, 0, w, h).data, r = 0, g = 0, b = 0, n = 0;
+      for (var i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; }
+      r /= n; g /= n; b /= n;
+      var L = 0.5;                       // lift it toward white so black text still reads
+      var col = 'rgb(' + Math.round(r + (255 - r) * L) + ',' + Math.round(g + (255 - g) * L) + ',' + Math.round(b + (255 - b) * L) + ')';
+      root.style.setProperty('--page-bg', col);
+      try { localStorage.setItem('sdPageBg', col); } catch (e) {}
+    } catch (e) { /* the photo could not be read: keep the default */ }
+  }
+  if (img.complete && img.naturalWidth) tint(); else img.addEventListener('load', tint);
+  // the blurred copy for the feather, framed the same as the photo (the editor drags the photo live)
+  var blur = document.createElement('img');
+  blur.className = 'hero-blur'; blur.alt = ''; blur.setAttribute('aria-hidden', 'true');
+  function sync() {
+    blur.src = img.currentSrc || img.src;
+    blur.style.objectPosition = img.style.objectPosition;
+    blur.style.transformOrigin = img.style.transformOrigin || (img.style.getPropertyValue('--hp-x') + ' ' + img.style.getPropertyValue('--hp-y'));
+    blur.style.transform = img.style.transform || ('scale(' + (img.style.getPropertyValue('--hp-zoom') || 1) + ')');
+  }
+  img.insertAdjacentElement('afterend', blur);
+  var pb = document.createElement('div'); pb.className = 'page-blur'; pb.setAttribute('aria-hidden', 'true');
+  var pbi = document.createElement('img'); pbi.alt = ''; pb.appendChild(pbi);
+  document.body.insertBefore(pb, document.body.firstChild);
+  var sync0 = sync; sync = function () { sync0(); pbi.src = img.currentSrc || img.src; };
+  sync();
+  new MutationObserver(sync).observe(img, {attributes: true, attributeFilter: ['style', 'src']});
+  var ticking = false;
+  function move() {
+    ticking = false;
+    var y = window.scrollY, H = hero.offsetHeight || 1;
+    hero.style.transform = y < 0 ? 'scale(' + (1 + (-y) / H) + ')' : 'translateY(' + (-y * 0.3) + 'px)';
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(move); } }, { passive: true });
+  move();
+})();
 </script>
 </body>
 </html>
