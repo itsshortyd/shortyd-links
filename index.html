@@ -8,12 +8,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&family=Permanent+Marker&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg-dark: #141619;
-    --card-bg: rgba(28, 30, 35, 0.84);
-    --card-border: rgba(255, 255, 255, 0.09);
-    --ink: #f5f6f8;
-    --muted: #a4a9b8;
-    --gold: #ffcc33;
+    --bg-dark: #ffffff;
+    --card-bg: rgba(255, 255, 255, 0.92);
+    --card-border: rgba(17, 18, 20, 0.08);
+    --ink: #121316;
+    --muted: #6b707c;
+    --gold: #c79100;
     --gold-glow: rgba(255, 204, 51, 0.35);
     
     /* Orbit geometry */
@@ -21,9 +21,9 @@
     --icon-size: clamp(46px, 12vw, 58px);
 
     /* Atmospheric colors matched to the photo's slate & stone palette */
-    --ambient-c1: rgba(142, 136, 128, 0.35);
-    --ambient-c2: rgba(45, 48, 54, 0.96);
-    --ambient-c3: #141619;
+    --ambient-c1: #ffffff;
+    --ambient-c2: #ffffff;
+    --ambient-c3: #ffffff;
   }
 
   * { box-sizing: border-box; }
@@ -51,29 +51,29 @@
 
   /* Dynamic Atmosphere Themes on Hover / Tap */
   body.theme-spotify {
-    --ambient-c1: rgba(30, 215, 96, 0.36);
-    --ambient-c2: rgba(18, 36, 24, 0.96);
-    --ambient-c3: #0a140d;
+    --ambient-c1: rgba(30, 215, 96, 0.14);
+    --ambient-c2: #ffffff;
+    --ambient-c3: #ffffff;
   }
   body.theme-applemusic {
-    --ambient-c1: rgba(250, 35, 59, 0.36);
-    --ambient-c2: rgba(45, 18, 24, 0.96);
-    --ambient-c3: #14090c;
+    --ambient-c1: rgba(250, 35, 59, 0.12);
+    --ambient-c2: #ffffff;
+    --ambient-c3: #ffffff;
   }
   body.theme-youtube {
-    --ambient-c1: rgba(255, 0, 0, 0.34);
-    --ambient-c2: rgba(46, 16, 16, 0.96);
-    --ambient-c3: #140808;
+    --ambient-c1: rgba(255, 0, 0, 0.11);
+    --ambient-c2: #ffffff;
+    --ambient-c3: #ffffff;
   }
   body.theme-instagram {
-    --ambient-c1: rgba(225, 48, 108, 0.36);
-    --ambient-c2: rgba(44, 18, 40, 0.96);
-    --ambient-c3: #140815;
+    --ambient-c1: rgba(225, 48, 108, 0.12);
+    --ambient-c2: #ffffff;
+    --ambient-c3: #ffffff;
   }
   body.theme-tiktok {
-    --ambient-c1: rgba(37, 244, 238, 0.3);
-    --ambient-c2: rgba(15, 38, 42, 0.96);
-    --ambient-c3: #071214;
+    --ambient-c1: rgba(37, 244, 238, 0.14);
+    --ambient-c2: #ffffff;
+    --ambient-c3: #ffffff;
   }
 
   /* Full-bleed Header Photo that is PART OF THE BACKGROUND and seamlessly feathers */
@@ -112,13 +112,12 @@
     position: absolute;
     inset: 0;
     background: linear-gradient(180deg,
-      rgba(20, 22, 25, 0.92) 0%,
-      rgba(20, 22, 25, 0.55) 16%,
-      rgba(20, 22, 25, 0.08) 32%,
-      rgba(20, 22, 25, 0) 50%,
-      rgba(68, 66, 62, 0.3) 70%,
-      rgba(50, 52, 56, 0.85) 90%,
-      var(--bg-dark) 100%);
+      rgba(0, 0, 0, 0.35) 0%,
+      rgba(0, 0, 0, 0.08) 22%,
+      rgba(255, 255, 255, 0) 48%,
+      rgba(255, 255, 255, 0.45) 70%,
+      rgba(255, 255, 255, 0.88) 88%,
+      #ffffff 100%);
   }
 
   /* Film Grain Overlay */
@@ -127,7 +126,7 @@
     inset: 0;
     pointer-events: none;
     z-index: 2;
-    opacity: 0.035;
+    opacity: 0;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
   }
 
@@ -208,7 +207,7 @@
     width: clamp(130px, 35vw, 185px);
     height: auto;
     display: block;
-    filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.88)) drop-shadow(0 0 28px rgba(255, 204, 51, 0.3));
+    filter: drop-shadow(0 10px 20px rgba(17, 18, 20, 0.18)) drop-shadow(0 0 24px rgba(255, 204, 51, 0.35));
     transition: transform 0.3s ease;
   }
   .orbit:hover .orbit-center-logo {
@@ -230,7 +229,7 @@
     align-items: center;
     justify-content: center;
     text-decoration: none;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+    box-shadow: 0 8px 22px rgba(17, 18, 20, 0.22);
     transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
     cursor: pointer;
     z-index: 10;
@@ -252,7 +251,7 @@
     font-size: 19px;
     color: var(--ink);
     min-height: 1.3em;
-    text-shadow: 0 2px 14px rgba(0,0,0,0.8);
+    text-shadow: none;
     transition: color 0.3s ease;
   }
 
@@ -265,14 +264,14 @@
     -webkit-backdrop-filter: blur(20px);
     border-radius: 20px;
     padding: 14px 16px;
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65), 0 0 25px rgba(255, 204, 51, 0.08);
+    box-shadow: 0 10px 30px rgba(17, 18, 20, 0.08), 0 2px 6px rgba(17, 18, 20, 0.04);
     margin-bottom: 12px;
     text-align: left;
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
   }
   .drop-section:hover {
-    border-color: rgba(255, 204, 51, 0.4);
-    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.75), 0 0 30px rgba(255, 204, 51, 0.16);
+    border-color: rgba(199, 145, 0, 0.35);
+    box-shadow: 0 14px 36px rgba(17, 18, 20, 0.12), 0 0 24px rgba(255, 204, 51, 0.18);
   }
 
   .drop-main-row {
@@ -287,7 +286,7 @@
     border-radius: 10px;
     overflow: hidden;
     flex-shrink: 0;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
   }
   .drop-thumb-img {
     width: 100%;
@@ -312,7 +311,7 @@
     font-family: 'Bebas Neue', sans-serif;
     font-size: 22px;
     letter-spacing: 1px;
-    color: #fff;
+    color: var(--ink);
     margin: 0;
     line-height: 1.1;
     white-space: nowrap;
@@ -378,9 +377,10 @@
     width: 100%;
     padding: 11px 16px;
     border-radius: 12px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: #f1f2f6;
+    background: #ffffff;
+    border: 1px solid rgba(17, 18, 20, 0.1);
+    color: var(--ink);
+    box-shadow: 0 6px 18px rgba(17, 18, 20, 0.06);
     text-decoration: none;
     font-family: 'Bebas Neue', sans-serif;
     letter-spacing: 2px;
@@ -388,7 +388,7 @@
     transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
   }
   .booking-link-btn:hover {
-    background: rgba(255, 204, 51, 0.12);
+    background: rgba(255, 204, 51, 0.1);
     border-color: var(--gold);
     color: var(--gold);
   }
@@ -404,7 +404,7 @@
     font-family: 'Bebas Neue', sans-serif;
     letter-spacing: 3px;
     font-size: 11px;
-    color: rgba(255, 255, 255, 0.3);
+    color: rgba(17, 18, 20, 0.35);
   }
 
   /* Stage Body Container */
@@ -452,13 +452,12 @@
 
     .hero-backdrop-vignette {
       background: linear-gradient(180deg,
-        rgba(20, 22, 25, 0.95) 0%,
-        rgba(20, 22, 25, 0.5) 20%,
-        rgba(20, 22, 25, 0.05) 38%,
-        rgba(20, 22, 25, 0) 52%,
-        rgba(68, 66, 62, 0.35) 75%,
-        rgba(50, 52, 56, 0.85) 92%,
-        var(--bg-dark) 100%);
+        rgba(0, 0, 0, 0.35) 0%,
+        rgba(0, 0, 0, 0.08) 22%,
+        rgba(255, 255, 255, 0) 52%,
+        rgba(255, 255, 255, 0.5) 74%,
+        rgba(255, 255, 255, 0.9) 90%,
+        #ffffff 100%);
     }
 
     .phone-stage {
